@@ -231,12 +231,9 @@ input,select,textarea{font:inherit}
     btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
     var f = function (n) { var el = form.elements.namedItem(n); return el ? el.value : ''; };
     var resale = form.elements.namedItem('resale');
-    var extra = 'Business: ' + f('business') + '
-Phone: ' + (f('phone') || 'not given') +
-      '
-Resale certificate: ' + (resale && resale.checked ? 'yes' : 'no') + '
-
-';
+    var NL = String.fromCharCode(10);
+    var extra = 'Business: ' + f('business') + NL + 'Phone: ' + (f('phone') || 'not given') +
+      NL + 'Resale certificate: ' + (resale && resale.checked ? 'yes' : 'no') + NL + NL;
     var data = {
       name: f('name'), email: f('email'), topic: f('topic'),
       message: extra + f('message'), website: f('website')
